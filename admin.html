@@ -4,72 +4,534 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Computer House Admin</title>
+<title>Computer House Admin Dashboard</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial;background:linear-gradient(135deg,#101b35,#174b82)}
-.login{width:100%;max-width:410px;background:white;padding:35px;border-radius:16px;box-shadow:0 15px 45px #0005}
-h1{text-align:center;color:#173d70;margin:0 0 8px}
-.sub{text-align:center;color:#777;margin-bottom:28px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:8px;background:#1769aa;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-#message{text-align:center;margin-top:15px;font-size:14px;overflow-wrap:anywhere}
-.note{text-align:center;color:#888;font-size:12px;margin-top:20px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#101b35,#174b82)}
+.login-card{background:white;width:100%;max-width:400px;padding:32px;border-radius:15px;box-shadow:0 15px 40px #0004}
+.login-card h1{text-align:center;color:#173d70}
+.login-card p{text-align:center;color:#777}
+.login-card input{width:100%;padding:13px;margin:12px 0;border:1px solid #ccd2dc;border-radius:7px}
+.primary{background:#1769aa;color:white;border:0;border-radius:7px;padding:11px 17px;font-weight:bold}
+.primary:hover{background:#105184}
+.danger{background:#c0392b;color:white;border:0;border-radius:6px;padding:8px 12px}
+.secondary{background:#e7edf5;color:#233b59;border:0;border-radius:6px;padding:9px 12px}
+.topbar{background:#132d50;color:white;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar h2{margin:0;font-size:20px}
+.topbar small{color:#c9d8eb}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{width:225px;background:#fff;padding:18px 12px;flex-shrink:0;border-right:1px solid #e3e7ee}
+.navbtn{display:block;width:100%;text-align:left;padding:13px;border:0;background:white;border-radius:7px;margin-bottom:6px;color:#34445a}
+.navbtn.active,.navbtn:hover{background:#eaf2fc;color:#145b9e;font-weight:bold}
+.content{padding:25px;width:100%;max-width:1500px;margin:auto}
+.section-title{margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-bottom:25px}
+.stat{background:white;padding:20px;border-radius:10px;border:1px solid #e5e9f0}
+.stat small{color:#68778c}
+.stat h2{font-size:27px;margin:12px 0 0;color:#174d82}
+.panel{background:white;padding:20px;border-radius:10px;border:1px solid #e5e9f0;margin-bottom:20px}
+.panel h3{margin-top:0}
+.gridform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:6px;background:white}
+.field textarea{min-height:75px;resize:vertical}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e8ecf1;font-size:13px;vertical-align:middle}
+th{background:#f5f7fa;color:#43536a}
+td img{width:48px;height:48px;object-fit:contain;border:1px solid #eee;border-radius:5px}
+.badge{padding:5px 8px;border-radius:20px;background:#edf1f6;font-size:11px;font-weight:bold}
+.search{padding:10px;border:1px solid #cbd3df;border-radius:6px;width:100%;max-width:300px;margin-bottom:14px}
+.message{margin:12px 0;padding:10px;border-radius:6px;background:#edf5ff;color:#174d82;overflow-wrap:anywhere}
+.message.error{background:#fff0ef;color:#b42318}
+.message.success{background:#eaf8ef;color:#176b36}
+.muted{color:#718096;font-size:13px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.order-select{padding:7px;border:1px solid #ccd4df;border-radius:5px}
+@media(max-width:700px){
+ .layout{display:block}
+ .sidebar{width:100%;display:flex;overflow-x:auto;padding:8px}
+ .navbtn{white-space:nowrap;width:auto;margin:0 4px}
+ .content{padding:14px}
+ .gridform{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .topbar{padding:14px}
+}
 </style>
 </head>
 <body>
-<div class="login">
-<h1>COMPUTER HOUSE</h1>
-<div class="sub">Administrator Login</div>
-<form id="loginForm">
-<label>Admin Password</label>
-<input type="password" id="password" placeholder="Enter admin password" required autocomplete="current-password">
-<button id="loginButton" type="submit">LOGIN</button>
-</form>
-<div id="message" role="status"></div>
-<div class="note">Authorized staff only</div>
+
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <h1>COMPUTER HOUSE</h1>
+  <p>Administrator Login</p>
+  <form id="loginForm">
+   <input id="password" type="password" placeholder="Enter admin password" required autocomplete="current-password">
+   <button id="loginButton" class="primary" style="width:100%">LOGIN</button>
+  </form>
+  <div id="loginMessage"></div>
+ </div>
 </div>
+
+<div id="app" class="hidden">
+ <header class="topbar">
+  <div>
+   <h2>COMPUTER HOUSE</h2>
+   <small>Administration Panel</small>
+  </div>
+  <button class="secondary" id="logoutButton">Logout</button>
+ </header>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <button class="navbtn active" data-page="overview">📊 Overview</button>
+   <button class="navbtn" data-page="products">📦 Products</button>
+   <button class="navbtn" data-page="orders">🛒 Orders</button>
+  </aside>
+
+  <main class="content">
+
+   <section id="overviewPage">
+    <h2 class="section-title">Dashboard Overview</h2>
+    <div class="cards">
+     <div class="stat"><small>Total Products</small><h2 id="totalProducts">0</h2></div>
+     <div class="stat"><small>Active Products</small><h2 id="activeProducts">0</h2></div>
+     <div class="stat"><small>Total Orders</small><h2 id="totalOrders">0</h2></div>
+     <div class="stat"><small>Pending Orders</small><h2 id="pendingOrders">0</h2></div>
+    </div>
+    <div class="panel">
+     <div class="row-between">
+      <h3>Recent Orders</h3>
+      <button class="primary" onclick="showPage('orders')">View All Orders</button>
+     </div>
+     <div id="recentOrders" class="muted">Loading...</div>
+    </div>
+   </section>
+
+   <section id="productsPage" class="hidden">
+    <div class="row-between">
+     <h2 class="section-title">Product Management</h2>
+     <button class="primary" id="newProductButton">+ Add Product</button>
+    </div>
+
+    <div id="productFormPanel" class="panel hidden">
+     <h3 id="formTitle">Add New Product</h3>
+     <form id="productForm">
+      <input type="hidden" id="productId">
+      <div class="gridform">
+       <div class="field">
+        <label>Product Name *</label>
+        <input id="pName" required>
+       </div>
+       <div class="field">
+        <label>Brand</label>
+        <input id="pBrand">
+       </div>
+       <div class="field">
+        <label>Category ID (optional)</label>
+        <input id="pCategory" type="number" min="1">
+       </div>
+       <div class="field">
+        <label>SKU / Product Code</label>
+        <input id="pSku">
+       </div>
+       <div class="field">
+        <label>Sale Price (₹) *</label>
+        <input id="pPrice" type="number" min="0.01" step="0.01" required>
+       </div>
+       <div class="field">
+        <label>MRP (₹)</label>
+        <input id="pMrp" type="number" min="0" step="0.01">
+       </div>
+       <div class="field">
+        <label>Stock Quantity</label>
+        <input id="pStock" type="number" min="0" step="1" value="0">
+       </div>
+       <div class="field">
+        <label>Image URL</label>
+        <input id="pImage" type="url" placeholder="https://example.com/image.jpg">
+       </div>
+       <div class="field full">
+        <label>Description</label>
+        <textarea id="pDescription"></textarea>
+       </div>
+      </div>
+      <div class="actions">
+       <button class="primary" id="saveProductButton">Save Product</button>
+       <button type="button" class="secondary" id="cancelProductButton">Cancel</button>
+      </div>
+      <div id="productMessage"></div>
+     </form>
+    </div>
+
+    <div class="panel">
+     <div class="row-between">
+      <h3>All Products</h3>
+      <button class="secondary" id="refreshProducts">Refresh</button>
+     </div>
+     <input id="productSearch" class="search" placeholder="Search products...">
+     <div id="productsTable" class="muted">Loading products...</div>
+    </div>
+   </section>
+
+   <section id="ordersPage" class="hidden">
+    <div class="row-between">
+     <h2 class="section-title">Order Management</h2>
+     <button class="secondary" id="refreshOrders">Refresh Orders</button>
+    </div>
+    <div class="panel">
+     <input id="orderSearch" class="search" placeholder="Search by order, customer or phone...">
+     <div id="ordersTable" class="muted">Loading orders...</div>
+    </div>
+   </section>
+
+  </main>
+ </div>
+</div>
+
 <script>
 const API = "https://computer-house-api.mishrainfotech2022.workers.dev";
+const TOKEN_KEY = "computerHouseAdminToken";
 
-document.getElementById("loginForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
+let products = [];
+let orders = [];
 
-  const button = document.getElementById("loginButton");
-  const message = document.getElementById("message");
-  const password = document.getElementById("password").value;
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
 
-  button.disabled = true;
-  button.textContent = "PLEASE WAIT...";
-  message.style.color = "#555";
-  message.textContent = "Connecting to secure server...";
+function rupees(paise) {
+ return "₹" + (Number(paise || 0) / 100).toLocaleString("en-IN", {
+  minimumFractionDigits:2, maximumFractionDigits:2
+ });
+}
 
-  try {
-    const response = await fetch(API + "/api/admin/login", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({password})
-    });
+function showMessage(id, text, type="") {
+ const el = document.getElementById(id);
+ el.className = "message " + type;
+ el.textContent = text;
+}
 
-    const data = await response.json();
+async function api(path, options={}) {
+ const token = sessionStorage.getItem(TOKEN_KEY);
+ const headers = {...(options.headers || {})};
+ if (token) headers.Authorization = "Bearer " + token;
+ if (options.body) headers["Content-Type"] = "application/json";
 
-    if (!response.ok || !data.token) {
-      throw new Error(data.error || "Login failed");
-    }
+ const response = await fetch(API + path, {...options, headers});
+ const data = await response.json().catch(() => ({}));
 
-    sessionStorage.setItem("computerHouseAdminToken", data.token);
-    message.style.color = "green";
-    message.textContent = "Login successful. Dashboard connection is next.";
-  } catch (error) {
-    message.style.color = "#c62828";
-    message.textContent = "Login error: " + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "LOGIN";
-  }
+ if (response.status === 401) {
+  sessionStorage.removeItem(TOKEN_KEY);
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+  throw new Error("Session expired. Please login again.");
+ }
+ if (!response.ok) throw new Error(data.error || "Server error (" + response.status + ")");
+ return data;
+}
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const button = document.getElementById("loginButton");
+ const password = document.getElementById("password").value;
+ button.disabled = true;
+ button.textContent = "PLEASE WAIT...";
+ document.getElementById("loginMessage").textContent = "";
+
+ try {
+  const response = await fetch(API + "/api/admin/login", {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({password})
+  });
+  const data = await response.json();
+  if (!response.ok || !data.token) throw new Error(data.error || "Login failed");
+
+  sessionStorage.setItem(TOKEN_KEY, data.token);
+  document.getElementById("password").value = "";
+  await openDashboard();
+ } catch(err) {
+  showMessage("loginMessage", err.message, "error");
+ } finally {
+  button.disabled = false;
+  button.textContent = "LOGIN";
+ }
 });
+
+async function openDashboard() {
+ try {
+  // Validate the session using the protected product endpoint.
+  await api("/api/admin/products");
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  await loadAll();
+ } catch(err) {
+  if (sessionStorage.getItem(TOKEN_KEY)) {
+   showMessage("loginMessage", err.message, "error");
+  }
+ }
+}
+
+async function loadAll() {
+ await Promise.allSettled([loadProducts(), loadOrders()]);
+ updateOverview();
+}
+
+function showPage(name) {
+ document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+ document.getElementById(name + "Page").classList.remove("hidden");
+ document.querySelectorAll(".navbtn").forEach(b =>
+  b.classList.toggle("active", b.dataset.page === name)
+ );
+ if(name === "orders") loadOrders();
+ if(name === "products") loadProducts();
+}
+
+document.querySelectorAll(".navbtn").forEach(b =>
+ b.addEventListener("click", () => showPage(b.dataset.page))
+);
+
+async function loadProducts() {
+ const box = document.getElementById("productsTable");
+ box.textContent = "Loading products...";
+ try {
+  const result = await api("/api/admin/products");
+  products = Array.isArray(result) ? result : [];
+  renderProducts();
+  updateOverview();
+ } catch(err) {
+  box.textContent = err.message;
+ }
+}
+
+function renderProducts() {
+ const term = document.getElementById("productSearch").value.toLowerCase();
+ const list = products.filter(p =>
+  [p.name,p.brand,p.sku].some(v => String(v || "").toLowerCase().includes(term))
+ );
+ const box = document.getElementById("productsTable");
+
+ if(!list.length) {
+  box.textContent = "No products found.";
+  return;
+ }
+
+ box.innerHTML = `<div class="table-wrap"><table>
+ <thead><tr><th>Image</th><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+ <tbody>${list.map(p => `<tr>
+ <td>${p.image_url ? `<img src="${escapeHTML(p.image_url)}" alt="" onerror="this.style.display='none'">` : "—"}</td>
+ <td><b>${escapeHTML(p.name)}</b><br><small>${escapeHTML(p.brand || "")} ${p.sku ? "· " + escapeHTML(p.sku) : ""}</small></td>
+ <td>${rupees(p.price_paise)}</td>
+ <td>${Number(p.stock || 0)}</td>
+ <td><span class="badge">${Number(p.active) === 1 ? "ACTIVE" : "INACTIVE"}</span></td>
+ <td><button class="secondary" onclick="editProduct(${Number(p.id)})">Edit</button>
+ ${Number(p.active) === 1 ? `<button class="danger" onclick="deactivateProduct(${Number(p.id)})">Deactivate</button>` : ""}</td>
+ </tr>`).join("")}</tbody></table></div>`;
+}
+
+document.getElementById("productSearch").addEventListener("input", renderProducts);
+document.getElementById("refreshProducts").addEventListener("click", loadProducts);
+
+function openProductForm() {
+ document.getElementById("productForm").reset();
+ document.getElementById("productId").value = "";
+ document.getElementById("pStock").value = "0";
+ document.getElementById("formTitle").textContent = "Add New Product";
+ document.getElementById("productMessage").textContent = "";
+ document.getElementById("productFormPanel").classList.remove("hidden");
+ document.getElementById("productFormPanel").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("newProductButton").addEventListener("click", openProductForm);
+document.getElementById("cancelProductButton").addEventListener("click", () =>
+ document.getElementById("productFormPanel").classList.add("hidden")
+);
+
+function editProduct(id) {
+ const p = products.find(x => Number(x.id) === Number(id));
+ if(!p) return;
+
+ document.getElementById("productId").value = p.id;
+ document.getElementById("pName").value = p.name || "";
+ document.getElementById("pBrand").value = p.brand || "";
+ document.getElementById("pCategory").value = p.category_id || "";
+ document.getElementById("pSku").value = p.sku || "";
+ document.getElementById("pPrice").value = (Number(p.price_paise || 0)/100).toFixed(2);
+ document.getElementById("pMrp").value = (Number(p.mrp_paise || 0)/100).toFixed(2);
+ document.getElementById("pStock").value = p.stock || 0;
+ document.getElementById("pImage").value = p.image_url || "";
+ document.getElementById("pDescription").value = p.description || "";
+ document.getElementById("formTitle").textContent = "Edit Product #" + p.id;
+ document.getElementById("productMessage").textContent = "";
+ document.getElementById("productFormPanel").classList.remove("hidden");
+ document.getElementById("productFormPanel").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("productForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const button = document.getElementById("saveProductButton");
+ const id = document.getElementById("productId").value;
+ const price = Number(document.getElementById("pPrice").value);
+ const mrp = Number(document.getElementById("pMrp").value || 0);
+ const stock = Number(document.getElementById("pStock").value || 0);
+
+ if(!Number.isFinite(price) || price <= 0 || !Number.isSafeInteger(Math.round(price*100))) {
+  showMessage("productMessage","Enter a valid sale price.","error"); return;
+ }
+ if(!Number.isFinite(stock) || stock < 0 || !Number.isInteger(stock)) {
+  showMessage("productMessage","Stock must be a whole number of zero or more.","error"); return;
+ }
+
+ const body = {
+  name:document.getElementById("pName").value.trim(),
+  brand:document.getElementById("pBrand").value.trim() || null,
+  category_id:document.getElementById("pCategory").value ? Number(document.getElementById("pCategory").value) : null,
+  sku:document.getElementById("pSku").value.trim() || null,
+  description:document.getElementById("pDescription").value.trim(),
+  price_paise:Math.round(price*100),
+  mrp_paise:Math.round(mrp*100),
+  stock:stock,
+  image_url:document.getElementById("pImage").value.trim() || null
+ };
+
+ button.disabled = true;
+ button.textContent = "Saving...";
+ try {
+  if(id) {
+   await api("/api/admin/products/" + encodeURIComponent(id), {
+    method:"PUT", body:JSON.stringify(body)
+   });
+  } else {
+   await api("/api/admin/products", {
+    method:"POST", body:JSON.stringify(body)
+   });
+  }
+  showMessage("productMessage","Product saved successfully.","success");
+  await loadProducts();
+  setTimeout(() => document.getElementById("productFormPanel").classList.add("hidden"),700);
+ } catch(err) {
+  showMessage("productMessage",err.message,"error");
+ } finally {
+  button.disabled = false;
+  button.textContent = "Save Product";
+ }
+});
+
+async function deactivateProduct(id) {
+ if(!confirm("Deactivate this product? It will no longer appear in the public product list.")) return;
+ try {
+  await api("/api/admin/products/" + encodeURIComponent(id), {method:"DELETE"});
+  await loadProducts();
+  alert("Product deactivated.");
+ } catch(err) {
+  alert(err.message);
+ }
+}
+
+async function loadOrders() {
+ const box = document.getElementById("ordersTable");
+ box.textContent = "Loading orders...";
+ try {
+  const result = await api("/api/admin/orders");
+  orders = Array.isArray(result) ? result : [];
+  renderOrders();
+  renderRecentOrders();
+  updateOverview();
+ } catch(err) {
+  box.textContent = err.message;
+ }
+}
+
+function renderOrders() {
+ const term = document.getElementById("orderSearch").value.toLowerCase();
+ const list = orders.filter(o =>
+  [o.id,o.customer_name,o.name,o.phone,o.email].some(v => String(v || "").toLowerCase().includes(term))
+ );
+ const box = document.getElementById("ordersTable");
+
+ if(!list.length) {
+  box.textContent = "No orders found.";
+  return;
+ }
+
+ const statuses = ["PENDING","CONFIRMED","PROCESSING","SHIPPED","DELIVERED","CANCELLED"];
+ const payments = ["PENDING","PAID","REJECTED"];
+
+ box.innerHTML = `<div class="table-wrap"><table>
+ <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Order Status</th><th>Payment</th><th>Update</th></tr></thead>
+ <tbody>${list.map(o => `<tr>
+ <td><b>#${escapeHTML(o.id)}</b><br><small>${escapeHTML(o.created_at || "")}</small></td>
+ <td>${escapeHTML(o.customer_name || o.name || "Customer")}<br><small>${escapeHTML(o.phone || "")}</small><br><small>${escapeHTML(o.email || "")}</small></td>
+ <td>${rupees(o.total_paise || o.amount_paise || 0)}</td>
+ <td><select class="order-select" id="status-${Number(o.id)}">${statuses.map(s=>`<option ${String(o.order_status || o.status).toUpperCase()===s?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><select class="order-select" id="payment-${Number(o.id)}">${payments.map(s=>`<option ${String(o.payment_status).toUpperCase()===s?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><button class="primary" onclick="saveOrder(${Number(o.id)})">Save</button></td>
+ </tr>`).join("")}</tbody></table></div>`;
+}
+
+document.getElementById("orderSearch").addEventListener("input", renderOrders);
+document.getElementById("refreshOrders").addEventListener("click", loadOrders);
+
+async function saveOrder(id) {
+ const status = document.getElementById("status-" + id).value;
+ const payment = document.getElementById("payment-" + id).value;
+ try {
+  await api("/api/admin/orders/status", {
+   method:"POST",body:JSON.stringify({order_id:id,status})
+  });
+  await api("/api/admin/orders/payment", {
+   method:"POST",body:JSON.stringify({order_id:id,status:payment})
+  });
+  alert("Order and payment status updated.");
+  await loadOrders();
+ } catch(err) {
+  alert("Update error: " + err.message);
+ }
+}
+
+function renderRecentOrders() {
+ const box = document.getElementById("recentOrders");
+ const recent = orders.slice(0,5);
+ if(!recent.length) {
+  box.textContent = "No orders yet.";
+  return;
+ }
+ box.innerHTML = `<div class="table-wrap"><table>
+ <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Payment</th></tr></thead>
+ <tbody>${recent.map(o=>`<tr>
+ <td>#${escapeHTML(o.id)}</td>
+ <td>${escapeHTML(o.customer_name || o.name || "Customer")}</td>
+ <td>${escapeHTML(o.order_status || o.status || "—")}</td>
+ <td>${escapeHTML(o.payment_status || "—")}</td>
+ </tr>`).join("")}</tbody></table></div>`;
+}
+
+function updateOverview() {
+ document.getElementById("totalProducts").textContent = products.length;
+ document.getElementById("activeProducts").textContent = products.filter(p=>Number(p.active)===1).length;
+ document.getElementById("totalOrders").textContent = orders.length;
+ document.getElementById("pendingOrders").textContent = orders.filter(o=>
+  String(o.order_status || o.status).toUpperCase()==="PENDING"
+ ).length;
+}
+
+document.getElementById("logoutButton").addEventListener("click", () => {
+ sessionStorage.removeItem(TOKEN_KEY);
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("loginScreen").classList.remove("hidden");
+ document.getElementById("loginMessage").textContent = "You have logged out.";
+});
+
+if(sessionStorage.getItem(TOKEN_KEY)) openDashboard();
 </script>
 </body>
 </html>
