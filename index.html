@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Computer House Lucknow - Laptops, desktops, printers and accessories.">
+  <title>Computer House | Lucknow</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #14213d;
+      background: #f7f9fc;
+    }
+    .top {
+      background: #101b30;
+      color: white;
+      padding: 12px 6%;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      background: white;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    .brand { font-size: 22px; font-weight: 800; }
+    .brand span { color: #2864e8; }
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #778195;
+      margin-top: 5px;
+    }
+    nav {
+      background: white;
+      border-top: 1px solid #eee;
+      padding: 15px 6%;
+      display: flex;
+      gap: 30px;
+    }
+    a { text-decoration: none; color: inherit; }
+    nav a { font-size: 14px; }
+    .hero {
+      padding: 85px 8%;
+      background: linear-gradient(120deg,#eaf0ff,#f7f9fc);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 35px;
+    }
+    .tag { color: #2864e8; font-weight: bold; letter-spacing: 2px; font-size: 11px; }
+    h1 { font-size: clamp(38px,5vw,65px); line-height: 1.1; margin: 18px 0; }
+    h1 span { color: #2864e8; }
+    .hero p { color: #68758a; line-height: 1.8; }
+    .btn {
+      display: inline-block;
+      background: #2864e8;
+      color: white;
+      padding: 15px 23px;
+      border-radius: 6px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .art {
+      min-height: 270px;
+      border-radius: 20px;
+      background: linear-gradient(140deg,#17376d,#3979ed);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 20px 50px #17376d33;
+    }
+    .art strong { font-size: 48px; }
+    .art small { letter-spacing: 3px; }
+    section.content { padding: 65px 8%; }
+    h2 { font-size: 32px; margin-top: 10px; }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .category {
+      padding: 30px 20px;
+      min-height: 145px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px #172b4d0b;
+      font-size: 19px;
+      font-weight: bold;
+    }
+    .category small {
+      display: block;
+      margin-top: 12px;
+      color: #778195;
+      font-size: 12px;
+      font-weight: normal;
+    }
+    .products { background: #eef2f8; }
+    .empty {
+      background: white;
+      padding: 45px 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 25px;
+    }
+    .empty p { color: #778195; line-height: 1.7; }
+    .support {
+      margin: 55px 8%;
+      padding: 40px;
+      background: #14213d;
+      color: white;
+      border-radius: 14px;
+    }
+    .support p { color: #c4cede; line-height: 1.7; }
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .contact p { color: #667085; line-height: 1.8; }
+    .contact a { color: #2864e8; }
+    footer {
+      background: #101b30;
+      color: white;
+      padding: 25px 8%;
+      font-size: 12px;
+    }
+    @media(max-width:700px) {
+      .hero { grid-template-columns: 1fr; padding: 55px 7%; }
+      .categories { grid-template-columns: repeat(2,1fr); }
+      .contact { grid-template-columns: 1fr; }
+      nav { gap: 17px; overflow-x: auto; }
+      header { flex-wrap: wrap; }
+      .top span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <span>COMPUTER HOUSE · LUCKNOW</span>
+    <span>Call / WhatsApp: +91 93054 58358</span>
+  </div>
+
+  <header>
+    <div class="brand">COMPUTER <span>HOUSE</span>
+      <small>TECHNOLOGY FOR EVERYONE</small>
+    </div>
+    <a class="btn" href="https://wa.me/919305458358">Contact Us ↗</a>
+  </header>
+
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="tag">YOUR LOCAL TECHNOLOGY STORE</div>
+        <h1>Find the right tech.<br><span>Get more done.</span></h1>
+        <p>Laptops, desktops, printers and accessories — backed by friendly local support in Lucknow.</p>
+        <a class="btn" href="#products">Explore Products →</a>
+      </div>
+      <div class="art">
+        <small>WELCOME TO</small>
+        <strong>COMPUTER</strong>
+        <strong>HOUSE</strong>
+        <small>SMARTER WORK STARTS HERE</small>
+      </div>
+    </div>
+
+    <section class="content" id="categories">
+      <div class="tag">SHOP BY CATEGORY</div>
+      <h2>What are you looking for?</h2>
+      <div class="categories">
+        <a class="category" href="#products">Laptops<small>Work, study and create</small></a>
+        <a class="category" href="#products">Desktops<small>Power for your workspace</small></a>
+        <a class="category" href="#products">Printers<small>Print with confidence</small></a>
+        <a class="category" href="#products">Accessories<small>Complete your setup</small></a>
+      </div>
+    </section>
+
+    <section class="content products" id="products">
+      <div class="tag">OUR CATALOGUE</div>
+      <h2>Featured Products</h2>
+      <div class="empty">
+        <h3>Our new collection is coming soon!</h3>
+        <p>We are preparing our online product catalogue.</p>
+        <a class="btn" href="https://wa.me/919305458358">Ask us on WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="support" id="about">
+      <div class="tag">COMPUTER HOUSE · LUCKNOW</div>
+      <h2>Need help choosing the right device?</h2>
+      <p>Talk to our team for product enquiries, computer solutions and service assistance.</p>
+      <a class="btn" href="https://wa.me/919305458358">Chat on WhatsApp ↗</a>
+    </section>
+
+    <section class="content contact" id="contact">
+      <div>
+        <div class="tag">VISIT OUR STORE</div>
+        <h2>We're here to help.</h2>
+      </div>
+      <div>
+        <strong>Computer House</strong>
+        <p>1st Floor, Faridi Building, Lalbagh,<br>
+        Lucknow, Uttar Pradesh 226001</p>
+        <p>
+          <a href="tel:+919305458358">+91 93054 58358</a><br>
+          <a href="mailto:computerhouse@gmail.com">computerhouse@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Computer House, Lucknow. All rights reserved.</footer>
+</body>
+</html>
